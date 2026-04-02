@@ -1,0 +1,13 @@
+--For each manufacturer in New York state that supplies at least 10 products, what is the average list price of products from that manufacturer? Name column AveragePrice. Round to two decimal places. Show manufacturer name and rounded average price, to 2 decimal places.
+SELECT
+  m.ManufacturerName,
+  ROUND(
+    CAST(AVG(p.ListPrice) AS DECIMAL(10,2)),
+    2
+  ) AS AveragePrice
+FROM Manufacturer m
+JOIN Product p
+  ON m.ManufacturerID = p.ManufacturerID
+WHERE m.State = 'NY'
+GROUP BY m.ManufacturerName
+HAVING COUNT(p.ProductID) >= 10;
