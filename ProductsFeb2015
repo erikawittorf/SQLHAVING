@@ -1,0 +1,27 @@
+--Make a list of products that were sold during February 2015. Show ProductID and ProductName. Also include in your result table the maximum and the minimum amount of a saleItem (quantity * SalePrice). Name these fields MaxPrice and MinPrice. Only include those products that have a maximum > minimum. (This means that there were multiple sales during that time period, else the maximum would equal the minimum.) Sort the result by ProductID. Round your calculated answer to 2 decimal places. 
+SELECT
+  p.ProductID,
+  p.ProductName,
+  ROUND(
+    CAST(MAX(si.Quantity * si.SalePrice) AS DECIMAL(10,2)),
+    2
+  ) AS MaxPrice,
+  ROUND(
+    CAST(MIN(si.Quantity * si.SalePrice) AS DECIMAL(10,2)),
+    2
+  ) AS MinPrice
+FROM Product p
+JOIN SaleItem si
+  ON p.ProductID = si.ProductID
+JOIN Sale s
+  ON si.SaleID = s.SaleID
+WHERE s.SaleDate >= '2015-02-01'
+  AND s.SaleDate < '2015-03-01'
+GROUP BY
+  p.ProductID,
+  p.ProductName
+HAVING
+  MAX(si.Quantity * si.SalePrice) >
+  MIN(si.Quantity * si.SalePrice)
+ORDER BY
+  p.ProductID;
