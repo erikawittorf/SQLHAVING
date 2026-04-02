@@ -1,0 +1,16 @@
+--What are the dollar amounts of each Sale (add all SaleItem amounts) for each customer. Include CustomerID, SaleID, but only include sales larger than $600. Name the column TotalAmt. Round the TotalAmt to 2 decimal places. 
+SELECT
+  s.CustomerID,
+  s.SaleID,
+  ROUND(
+    CAST(SUM(si.Quantity * si.SalePrice) AS DECIMAL(10,2)),
+    2
+  ) AS TotalAmt
+FROM Sale s
+JOIN SaleItem si
+  ON s.SaleID = si.SaleID
+GROUP BY
+  s.CustomerID,
+  s.SaleID
+HAVING
+  SUM(si.Quantity * si.SalePrice) > 600;
