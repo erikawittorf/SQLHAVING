@@ -1,0 +1,22 @@
+--What are the largest amounts for a sale item (SalePrice * Quantity) made to each customer (first and last name)? Include only customers who have bought a sale item over $225. Name the column MaxAmount. Round your answer to 2 decimal places. 
+SELECT
+  c.FirstName,
+  c.LastName,
+  ROUND(
+    MAX(
+      CAST(si.Quantity * si.SalePrice AS DECIMAL(10,2))
+    ),
+    2
+  ) AS MaxAmount
+FROM Customer c
+JOIN Sale s
+  ON c.CustomerID = s.CustomerID
+JOIN SaleItem si
+  ON s.SaleID = si.SaleID
+GROUP BY
+  c.FirstName,
+  c.LastName
+HAVING
+  MAX(
+    CAST(si.Quantity * si.SalePrice AS DECIMAL(10,2))
+  ) > 225;
